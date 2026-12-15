@@ -1,15 +1,28 @@
+
 <!DOCTYPE html>
 <html>
+<head>
+    <title>Conversione da decimale a binario</title>
+</head>
 <body>
-<title> Conversione da decimale a binario</title>
-<input type="text" id="primo">
-<input type="button" onclick="leggi()">
-<p id="demo"></p>
-<script>
-  function leggi() {
-    let a = parseInt(document.getElementById("primo").value);
-    document.getElementById("demo").innerHTML=a.toString(2);
-  }
-</script>
+    <h2>Conversione da decimale a binario</h2>
+    <input type="number" id="primo">
+    <input type="button" value="Converti" onclick="leggi()">
+    <p id="demo"></p>
+    <script>
+        function leggi() {
+            let a = parseInt(document.getElementById("primo").value);
+
+            if (isNaN(a) || a < 0) {
+                document.getElementById("demo").innerHTML =
+                    "Inserisci un numero intero positivo";
+            } else {
+                document.getElementById("demo").innerHTML =
+                    a.toString(2);
+            }
+        }
+    </script>
+
 </body>
 </html>
+

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+
+<h2>Calcolo indirizzo IP binario e rispettiva subnet mask</h2>
+
+
+Inserisci indirizzo IP:
+<input type="text" id="ip">
+
+
+<br><br>
+
+
+Prefix Length:
+<input type="number" id="pl">
+
+
+<br><br>
+
+
+<button onclick="calcola()">Calcola</button>
+
+
+<p>IP binario: <span id="bin"></span></p>
+<p>Subnet Mask: <span id="mask"></span></p>
+
+
+<script>
+
+
+function calcola() {
+
+
+    let ip = document.getElementById("ip").value;
+    let pl = Number(document.getElementById("pl").value);
+
+
+    let ottetti = ip.split(".");
+
+
+    if (ottetti.length != 4 || pl < 0 || pl > 32) {
+        alert("Hai inserito un indirizzo IP o Prefix Length non valido!");
+        return;
+    }
+
+
+    // Conversione IP in binario
+    let bin = "";
+
+
+    for (let i = 0; i < 4; i++) {
+
+
+        bin = bin + Number(ottetti[i]).toString(2).padStart(8, "0");
+
+
+        if (i < 3) {
+            bin = bin + ".";
+        }
+    }
+
+
+    // Calcolo Subnet Mask
+    let mask = "";
+    let bit = pl;
+
+
+    for (let i = 0; i < 4; i++) {
+
+
+        let valore = 0;
+
+
+        if (bit >= 8) {
+            valore = 255;
+            bit = bit - 8;
+        }
+        else if (bit > 0) {
+            valore = 256 - Math.pow(2, 8 - bit);
+            bit = 0;
+        }
+
+
+        mask = mask + valore;
+
+
+        if (i < 3) {
+            mask = mask + ".";
+        }
+    }
+
+
+    document.getElementById("bin").innerText = bin;
+    document.getElementById("mask").innerText = mask;
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
